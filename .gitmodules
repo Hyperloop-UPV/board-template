@@ -1,0 +1,3 @@
+[submodule "design/ecad-library"]
+	path = design/ecad-library
+	url = https://github.com/Hyperloop-UPV/ecad-library.git
