@@ -9,7 +9,7 @@ review, dismissal of stale approvals, up-to-date branches and the required
 **Verified parts** check from GitHub Actions. Disable bypasses and allow
 merge commits. Confirm the rules on each generated repository.
 
-Follow the [library's board guide](https://github.com/Hyperloop-UPV/ecad-library/blob/v0.1.0/docs/boards.md)
+Follow the [library's board guide](https://github.com/Hyperloop-UPV/ecad-library/blob/main/docs/boards.md)
 for pin changes, draft parts and validation of the check. The workflow pins
 its trusted verifier separately from the design dependency. Review changes
 to either pin explicitly. Every referenced part must be published and
@@ -34,8 +34,9 @@ approved, including DNP, BOM-excluded, PCB-only and hand-installed items.
 
 ## Electrical and layout checks
 
-The included GitHub workflow verifies parts. Run these checks separately
-with KiCad 10 from the repository root, substituting the project name:
+The included GitHub workflow verifies parts. Save in KiCad and run `hw check`
+from the repository root for ERC, DRC and schematic–PCB parity. To run these
+checks directly with KiCad 10, substitute the project name:
 
 ```sh
 mkdir -p build

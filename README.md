@@ -1,33 +1,46 @@
 # Hyperloop UPV · KiCad 10 board
 
 One repository tracks one independently maintained design across fabrication
-revisions. Start with **Use this template** on GitHub. Give the repository its
-lowercase design ID (for example `lcu-02`) and clone it with its dependencies:
+revisions. Install [Hardware Tools](https://github.com/Hyperloop-UPV/hardware-tooling#get-started)
+and KiCad 10. Clone the board, switch to the branch you need and run these
+commands from the board root with KiCad closed:
 
 ```sh
-git clone --recurse-submodules <board-repository-url>
+hw doctor
+hw library sync
+hw board status
 ```
 
-For an existing clone, run `git submodule update --init` from the repository
-root. Open the `.kicad_pro` in `design/`. All physical parts come from the
-pinned [shared library](https://github.com/Hyperloop-UPV/ecad-library).
+For an existing design, confirm `state: matched` and open the `.kicad_pro`
+shown under `project`. Repeat `hw library sync` after switching branches or
+pulling changes. All physical parts come from the pinned
+[shared library](https://github.com/Hyperloop-UPV/ecad-library).
+For component authoring or shared drafts, run
+[`hw setup`](https://github.com/Hyperloop-UPV/hardware-tooling#work-on-components)
+once before syncing. A release-only board can also use
+`git submodule update --init`.
 
 ## First setup
 
-1. Confirm `git submodule status` shows `design/ecad-library` at the commit
-   pinned by the template. An empty listing means the generated repository
-   lacks the Git link. Stop and have a maintainer restore the template pin.
-2. Before editing, close KiCad. Rename all four `design/Board.kicad_*` files
-   to the same design ID, preserving extensions. In the renamed `.kicad_pro`,
-   update `meta.filename` and `schematic.top_level_sheets[0].filename` to
-   match. Preserve the root sheet UUID in the project and schematic.
-3. In **Schematic Setup → Text Variables**, set `DESIGN_ID`, `BOARD_NAME`
-   and `DESIGNER`. Keep `PCB_REV` at `DRAFT` until preparing a fabrication
-   baseline. Give each sheet a descriptive title in **Page Settings**.
-4. Choose the [stackup and rules](docs/README.md#before-layout) before
+For a **new design only**, use **Use this template** on GitHub, name the
+repository after the lowercase assigned ID (e.g. `lcu-02`) and clone it.
+Before opening KiCad, substitute the actual ID, name and designer below:
+
+```sh
+hw board init DEMO-01 --name "Example Controller" --designer "A. Designer" --dry-run
+hw board init DEMO-01 --name "Example Controller" --designer "A. Designer"
+git diff --cached
+```
+
+1. Review and commit the four staged project files on `develop`. Initialization
+   restores the library and stages the project identity without pushing.
+   If the library link is missing, have a maintainer restore the template pin.
+2. Open the renamed `.kicad_pro`. Keep `PCB_REV` at `DRAFT` until preparing a
+   fabrication baseline. Give each sheet a descriptive title in **Page Settings**.
+3. Choose the [stackup and rules](docs/README.md#before-layout) before
    routing. The blank board deliberately has no outline. Its initial
    `invalid_outline` DRC error should disappear once you draw `Edge.Cuts`.
-5. Replace this setup section with the board's purpose and links to its
+4. Replace this setup section with the board's purpose and links to its
    engineering records. Set up [review protection](docs/review.md) on the
    new repository before accepting design changes.
 
