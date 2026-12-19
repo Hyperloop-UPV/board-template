@@ -18,9 +18,15 @@ approved, including DNP, BOM-excluded, PCB-only and hand-installed items.
 ## Review a stable snapshot
 
 1. The primary designer pushes work in progress to `develop`. Coordinate a
-   handoff before another designer edits the PCB. Draft library pins are
-   allowed during development.
-2. Once the dependency is published and pinned, branch `review/<topic>` at
+   handoff before another designer edits the PCB. Keep the submodule at a
+   release. During development `hw library add` records independent draft
+   commits in `design/drafts.json`. Share the corresponding library branches
+   before handing off and run `hw library sync` in the receiving checkout.
+   A commit hash alone cannot transfer unpublished work.
+2. After publication, run `hw library update <tag>` and review the staged
+   pin and removal of the draft list. Resolve any differences in KiCad.
+   Main rejects outstanding draft lists, even for unused parts.
+   Once the dependency is published and pinned, branch `review/<topic>` at
    the commit to review. Open its PR into `main`. Continue on `develop`.
 3. Put requested corrections on the review branch. Merge the reviewed work
    into `main` with a merge commit, then merge `main` back into `develop`.
