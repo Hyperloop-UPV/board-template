@@ -14,7 +14,7 @@ Follow the [library's board guide](https://github.com/Hyperloop-UPV/ecad-library
 for pin changes, draft parts and validation of the check. The workflow pins
 its trusted verifier separately from the design dependency. Review changes
 to either pin explicitly. Every referenced part must be published and
-approved, including DNP, BOM-excluded, PCB-only and hand-installed items.
+approved, including DNP, BOM-excluded, PCB-only and schematic-only parts.
 
 ## Review a stable snapshot
 
@@ -41,8 +41,10 @@ entries and on `main`. You can also run it from Actions. Check `review.json`
 for the exact board, tooling and library commits before commenting.
 
 Open the workflow run and download `board-review-<commit>-<attempt>` within
-14 days. The artifact includes `schematic.pdf`, `pcb.pdf`, `erc.json`,
-`drc.json` and `review.json`. PDFs cover the default variant. The PCB pages
+14 days. The artifact includes `schematic.pdf`, `pcb.pdf`, `bom.csv`,
+`positions.csv`, `erc.json`, `drc.json` and `review.json`. The root contains
+the base design. Each named KiCad variant has its own PDFs and CSVs under
+`variants/<name>/`. The PCB pages
 show copper layers from top to bottom, then front and back silkscreen and
 fabrication layers. `Edge.Cuts` appears on each page. The drawings are
 review previews; never send this artifact as an order.
@@ -61,7 +63,8 @@ Keep the independent parts verifier enabled.
 ## Electrical and layout checks
 
 Save in KiCad and run `hw check` from the repository root for ERC, DRC and
-schematic–PCB parity. `hw export` generates the two PDFs in `build/`.
+schematic–PCB parity. `hw export` generates PDFs and CSVs in `build/`.
+`hw export --variant Lab` writes the selected set to `build/variants/Lab/`.
 Local work can include restored component drafts. The shared job requires
 the clean library at the committed pin. To run the electrical checks
 directly with KiCad 10, substitute the project name:
