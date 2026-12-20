@@ -3,10 +3,11 @@
 ## Repository setup
 
 Grant `@Hyperloop-UPV/ecad-reviewers` write access so GitHub recognizes
-the owners of `/.github/`. Run the **Board parts** workflow on an initial
+the owners of `/.github/`. Run **Board parts** and **Board review** on an initial
 PR. Protect `main` with required PRs, one independent approval, code-owner
-review, dismissal of stale approvals, up-to-date branches and the required
-**Verified parts** check from GitHub Actions. Disable bypasses and allow
+review, dismissal of stale approvals, up-to-date branches and both required
+GitHub Actions checks: **Verified parts** and **Board review / KiCad checks**.
+Select the check names reported by the first PR. Disable bypasses and allow
 merge commits. Confirm the rules on each generated repository.
 
 Follow the [library's board guide](https://github.com/Hyperloop-UPV/ecad-library/blob/main/docs/boards.md)
@@ -32,21 +33,48 @@ approved, including DNP, BOM-excluded, PCB-only and hand-installed items.
    into `main` with a merge commit, then merge `main` back into `develop`.
    Keep independent review snapshots in order.
 
+## Inspect a review artifact
+
+Push a `review/*` branch to run **Board review** on that snapshot. The
+workflow runs again on the proposed merge commit for a PR, on merge queue
+entries and on `main`. You can also run it from Actions. Check `review.json`
+for the exact board, tooling and library commits before commenting.
+
+Open the workflow run and download `board-review-<commit>-<attempt>` within
+14 days. The artifact includes `schematic.pdf`, `pcb.pdf`, `erc.json`,
+`drc.json` and `review.json`. PDFs cover the default variant. The PCB pages
+show copper layers from top to bottom, then front and back silkscreen and
+fabrication layers. `Edge.Cuts` appears on each page. The drawings are
+review previews; never send this artifact as an order.
+
+Design errors fail the check and still produce review files when KiCad
+can read the project. Warnings and exclusions are counted for review.
+Only the unassigned upstream template may pass with its missing outline.
+On a new board draw the outline before requesting a passing review.
+No supplier is required. If a manufacturing profile was adopted, the job
+also checks that the board inputs and managed KiCad settings still agree.
+
+The [caller](../.github/workflows/board-review.yml) pins the reusable
+workflow and its CLI together. Review a proposed pin update in a PR.
+Keep the independent parts verifier enabled.
+
 ## Electrical and layout checks
 
-The included GitHub workflow verifies parts. Save in KiCad and run `hw check`
-from the repository root for ERC, DRC and schematic–PCB parity. To run these
-checks directly with KiCad 10, substitute the project name:
+Save in KiCad and run `hw check` from the repository root for ERC, DRC and
+schematic–PCB parity. `hw export` generates the two PDFs in `build/`.
+Local work can include restored component drafts. The shared job requires
+the clean library at the committed pin. To run the electrical checks
+directly with KiCad 10, substitute the project name:
 
 ```sh
 mkdir -p build
-kicad-cli sch erc --format json -o build/erc.json design/Board.kicad_sch
-kicad-cli pcb drc --refill-zones --schematic-parity --format json -o build/drc.json design/Board.kicad_pcb
+kicad-cli sch erc --severity-all --format json -o build/erc.json design/Board.kicad_sch
+kicad-cli pcb drc --refill-zones --schematic-parity --severity-all --format json -o build/drc.json design/Board.kicad_pcb
 ```
 
 Inspect the reports. During development, identify unfinished layout work
 explicitly in the PR. Resolve electrical conflicts and explain each individual
 exclusion with evidence for review. Before fabrication, require a valid
 outline, complete routing, schematic–PCB parity, resolved errors, reviewed
-warnings and exclusions, and confirmed manufacturing limits. Add
-`--severity-error --exit-code-violations` to fail either command on errors.
+warnings and exclusions, and confirmed manufacturing limits. Replace
+`--severity-all` with `--severity-error --exit-code-violations` to fail on errors.
