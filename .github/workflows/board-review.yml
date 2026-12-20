@@ -13,4 +13,4 @@ permissions:
 jobs:
   review:
     name: Board review
-    uses: Hyperloop-UPV/hardware-tooling/.github/workflows/board-review.yml@c72db8759c054607f4cbb436ec09f24cf035809f
+    uses: Hyperloop-UPV/hardware-tooling/.github/workflows/board-review.yml@007439a7321dad9edfd64008509b9f97dc03a1d8

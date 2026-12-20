@@ -52,7 +52,7 @@ git diff --cached
 | `design/` | KiCad project, schematic, PCB, custom rules and shared library link |
 | [design/resources/](design/resources/README.md) | A3 and A4 drawing sheets and print colors |
 | [docs/](docs/README.md) | Engineering decisions, constraints and design guidance |
-| [assembly/](assembly/README.md) | Assembly instructions and separately installed items |
+| [assembly/](assembly/README.md) | Assembly instructions and inspection criteria |
 | [tests/](tests/README.md) | Repeatable bring-up and acceptance procedures |
 
 Keep generated previews and reports in `build/`. The [review workflow](docs/review.md)
