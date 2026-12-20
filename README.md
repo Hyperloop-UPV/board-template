@@ -40,6 +40,7 @@ git diff --cached
 3. Choose the [stackup and rules](docs/README.md#before-layout) before
    routing. The blank board deliberately has no outline. Its initial
    `invalid_outline` DRC error should disappear once you draw `Edge.Cuts`.
+   Run `hw check` and `hw export` to check and preview the saved design.
 4. Replace this setup section with the board's purpose and links to its
    engineering records. Set up [review protection](docs/review.md) on the
    new repository before accepting design changes.
@@ -54,6 +55,8 @@ git diff --cached
 | [assembly/](assembly/README.md) | Assembly instructions and separately installed items |
 | [tests/](tests/README.md) | Repeatable bring-up and acceptance procedures |
 
-Keep generated previews and reports in `build/`. Publish manufacturing
+Keep generated previews and reports in `build/`. The [review workflow](docs/review.md)
+also provides downloadable PDFs and reports for each review snapshot and
+PR. No manufacturer selection is required for design review. Publish manufacturing
 outputs with the immutable release. Record each unit's actual assembly,
 rework, tests and installation in the hardware portal.

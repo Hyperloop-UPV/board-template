@@ -1,0 +1,16 @@
+name: Board review
+
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main, 'review/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    name: Board review
+    uses: Hyperloop-UPV/hardware-tooling/.github/workflows/board-review.yml@c72db8759c054607f4cbb436ec09f24cf035809f

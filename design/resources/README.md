@@ -16,7 +16,8 @@ The embedded stacked logo comes from Hyperloop UPV's identity artwork,
 artboard 14. The print theme uses corporate navy `#20274C`, orange `#E65E0D`
 and grey `#EDEEF0`. The lettering uses KiCad's stroke font.
 
-To export with the print colors without changing your editor preferences,
+Run `hw export` to generate both review drawings using an isolated copy
+of the print theme. For a manual schematic export with the print colors,
 run from the repository root in a POSIX shell. Adjust the project name after
 initialization.
 
