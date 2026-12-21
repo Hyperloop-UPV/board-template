@@ -1,6 +1,7 @@
 # Design notes
 
-Explain the board's purpose, constraints and interfaces here. Link to the
+Explain the board's purpose, constraints and interfaces here. Record
+acceptance limits in [Board requirements](requirements.md). Link to the
 relevant sheet, drawing or procedure wherever it already owns a fact. For
 a consequential choice, record the problem, options considered, decision,
 consequences and evidence in a short note under `decisions/`. Update it in

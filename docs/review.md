@@ -33,6 +33,11 @@ approved, including DNP, BOM-excluded, PCB-only and schematic-only parts.
    into `main` with a merge commit, then merge `main` back into `develop`.
    Keep independent review snapshots in order.
 
+When a change affects acceptance, review the affected
+[requirement IDs](requirements.md) and their verification procedures in the
+same PR. Check that the procedure can distinguish a pass from a failure
+under the stated conditions.
+
 ## Inspect a review artifact
 
 Push a `review/*` branch to run **Board review** on that snapshot. The
