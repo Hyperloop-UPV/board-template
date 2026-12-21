@@ -57,6 +57,7 @@ git diff --cached
 
 Keep generated previews and reports in `build/`. The [review workflow](docs/review.md)
 also provides downloadable PDFs and reports for each review snapshot and
-PR. No manufacturer selection is required for design review. Publish manufacturing
-outputs with the immutable release. Record each unit's actual assembly,
-rework, tests and installation in the hardware portal.
+PR. No manufacturer selection is required for design review. Use the
+[manufacturing guide](docs/manufacturing.md) to preview and release a board.
+Record each unit's actual assembly, rework, tests and installation in the
+hardware portal.

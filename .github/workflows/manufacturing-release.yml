@@ -1,0 +1,31 @@
+name: Manufacturing release
+
+on:
+  workflow_dispatch:
+    inputs:
+      assembly_revision:
+        description: Two-digit assembly revision shared by all variants (e.g. 01)
+        required: true
+        default: "01"
+        type: string
+      publish:
+        description: Request approval to publish an immutable release
+        default: false
+        type: boolean
+
+concurrency:
+  group: manufacturing-release
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      actions: read
+      contents: write
+    uses: Hyperloop-UPV/hardware-tooling/.github/workflows/manufacturing-release.yml@9a997f3bb3efcd3de522ed93cbee60f6814ec133
+    with:
+      assembly_revision: ${{ inputs.assembly_revision }}
+      publish: ${{ inputs.publish }}

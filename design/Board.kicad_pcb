@@ -7,7 +7,7 @@
 		(legacy_teardrops no)
 	)
 	(paper "A3")
-	(title_block (title "PCB layout") (company "Hyperloop UPV"))
+	(title_block (title "PCB layout") (rev "${PCB_REV}") (company "Hyperloop UPV"))
 	(layers
 		(0 "F.Cu" signal)
 		(2 "B.Cu" signal)
