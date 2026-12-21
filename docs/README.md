@@ -7,6 +7,15 @@ a consequential choice, record the problem, options considered, decision,
 consequences and evidence in a short note under `decisions/`. Update it in
 the same PR as the design.
 
+## Engineering calculations
+
+When a calculation informs a design choice, record the inputs and units,
+assumptions, source or tool, result, and decision in the design notes.
+Use KiCad's PCB Calculator or an existing calculator when it fits. Keep
+the inputs and result with the board so the calculation can be reviewed
+without reopening the tool. KiCad owns the selected component values;
+link to the circuit rather than maintaining a second list.
+
 ## Identity
 
 Use the next available ID within the family for a design that needs its
