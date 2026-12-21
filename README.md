@@ -15,6 +15,8 @@ For an existing design, confirm `state: matched` and open the `.kicad_pro`
 shown under `project`. Repeat `hw library sync` after switching branches or
 pulling changes. All physical parts come from the pinned
 [shared library](https://github.com/Hyperloop-UPV/ecad-library).
+Use **HLUPV_Blocks** in KiCad's Design Blocks panel for
+[shared schematics and layouts](https://github.com/Hyperloop-UPV/ecad-library/blob/main/docs/design-blocks.md).
 For component authoring or shared drafts, run
 [`hw setup`](https://github.com/Hyperloop-UPV/hardware-tooling#work-on-components)
 once before syncing. A release-only board can also use
