@@ -30,6 +30,15 @@ If access itself must be guaranteed, such as probing the assembled board
 or fitting a production fixture, state the access requirement and link to
 the fixture interface for any fixed pad positions or tolerances.
 
+## Simulation
+
+Keep the files needed to rerun verification simulations with the board.
+Use KiCad's built-in simulator where practical, or keep a standalone
+ngspice testbench here. For each verification simulation, link to the
+requirement, identify the design or model and operating conditions, and
+state what output to compare with the acceptance limit. Document how to
+open or run it directly in the simulator, including any models it needs.
+
 ## Record the result
 
 Record measurements, evidence, failures and retests against the board
