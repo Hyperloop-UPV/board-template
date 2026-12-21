@@ -37,8 +37,9 @@ git diff --cached
    If the library link is missing, have a maintainer restore the template pin.
 2. Open the renamed `.kicad_pro`. Keep `PCB_REV` at `DRAFT` until preparing a
    fabrication baseline. Give each sheet a descriptive title in **Page Settings**.
-3. Choose the [stackup and rules](docs/README.md#before-layout) before
-   routing. The blank board deliberately has no outline. Its initial
+3. Record the [board requirements](docs/requirements.md) and choose the
+   [stackup and rules](docs/README.md#before-layout) before routing.
+   The blank board deliberately has no outline. Its initial
    `invalid_outline` DRC error should disappear once you draw `Edge.Cuts`.
    Run `hw check` and `hw export` to check and preview the saved design.
 4. Replace this setup section with the board's purpose and links to its
@@ -51,7 +52,7 @@ git diff --cached
 |---|---|
 | `design/` | KiCad project, schematic, PCB, custom rules and shared library link |
 | [design/resources/](design/resources/README.md) | A3 and A4 drawing sheets and print colors |
-| [docs/](docs/README.md) | Engineering decisions, constraints and design guidance |
+| [docs/](docs/README.md) | [Board requirements](docs/requirements.md), engineering decisions and design guidance |
 | [assembly/](assembly/README.md) | Assembly instructions and inspection criteria |
 | [tests/](tests/README.md) | Repeatable bring-up and acceptance procedures |
 

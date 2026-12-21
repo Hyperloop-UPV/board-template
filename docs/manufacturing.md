@@ -47,9 +47,12 @@ On each generated board repository:
    artifacts from the same run you intend to approve.
 4. Download the candidate. Verify the fabrication ZIP and manufacturing
    assumptions, and review BOM, placement, drawings, build/test procedures,
-   warnings and exclusions for the intended build. In GitHub Actions,
-   approve the `manufacturing-release` deployment only after reviewing
-   these files. The publish job uploads the staged bytes without re-exporting.
+   warnings and exclusions for the intended build. Review the
+   [board requirements](requirements.md) and available verification evidence.
+   Identify tests that need built hardware and record any limits on
+   prototype use while they are pending. In GitHub Actions, approve the
+   `manufacturing-release` deployment only after reviewing these files.
+   The publish job uploads the staged bytes without re-exporting.
 
 The release holds the fabricator's ZIP, a dossier with the reviewed exports,
 reports, manufacturing inputs and exact board and library sources, and a
