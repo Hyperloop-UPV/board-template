@@ -49,7 +49,10 @@ for the exact board, tooling and library commits before commenting.
 
 Open the workflow run and download `board-review-<commit>-<attempt>` within
 14 days. The artifact includes `schematic.pdf`, `pcb.pdf`, `bom.csv`,
-`positions.csv`, `erc.json`, `drc.json` and `review.json`. The root contains
+`requirements-bom.json`, `positions.csv`, `erc.json`, `drc.json` and
+`review.json`. The requirements BOM preserves one component per reference,
+including custom schematic requirements; it is a preview, not an order.
+The root contains
 the base design. Each named KiCad variant has its own PDFs and CSVs under
 `variants/<name>/`. The PCB pages
 show copper layers from top to bottom, then front and back silkscreen and
@@ -70,7 +73,8 @@ Keep the independent parts verifier enabled.
 ## Electrical and layout checks
 
 Save in KiCad and run `hw check` from the repository root for ERC, DRC and
-schematic–PCB parity. `hw export` generates PDFs and CSVs in `build/`.
+schematic–PCB parity. `hw export` generates PDFs, CSVs and
+`requirements-bom.json` in `build/`.
 `hw export --variant Lab` writes the selected set to `build/variants/Lab/`.
 Local work can include restored component drafts. The shared job requires
 the clean library at the committed pin. To run the electrical checks
