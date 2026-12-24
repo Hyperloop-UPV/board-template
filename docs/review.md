@@ -8,7 +8,9 @@ PR. Protect `main` with required PRs, one independent approval, code-owner
 review, dismissal of stale approvals, up-to-date branches and both required
 GitHub Actions checks: **Verified parts** and **Board review / KiCad checks**.
 Select the check names reported by the first PR. Disable bypasses and allow
-merge commits. Confirm the rules on each generated repository.
+merge commits. Import [`../.github/rulesets/main.json`](../.github/rulesets/main.json)
+and confirm the effective rules on each generated repository; a template file
+does not provision organization or repository settings.
 
 Follow the [library's board guide](https://github.com/Hyperloop-UPV/ecad-library/blob/main/docs/boards.md)
 for pin changes, draft parts and validation of the check. The workflow pins
