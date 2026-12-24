@@ -7,7 +7,7 @@ the owners of `/.github/`. Run **Board parts** and **Board review** on an initia
 PR. Protect `main` with required PRs, one independent approval, code-owner
 review, dismissal of stale approvals, up-to-date branches and both required
 GitHub Actions checks: **Verified parts** and **Board review / KiCad checks**.
-Select the check names reported by the first PR. Disable bypasses and allow
+Select the check names reported by the first PR. Keep required checks active and allow
 merge commits. Import [`../.github/rulesets/main.json`](../.github/rulesets/main.json)
 and confirm the effective rules on each generated repository; a template file
 does not provision organization or repository settings.
