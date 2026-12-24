@@ -52,6 +52,8 @@ Open the workflow run and download `board-review-<commit>-<attempt>` within
 `requirements-bom.json`, `positions.csv`, `erc.json`, `drc.json` and
 `review.json`. The requirements BOM preserves one component per reference,
 including custom schematic requirements; it is a preview, not an order.
+PCB-only catalogue artifacts are excluded from both the requirements BOM and
+placement positions.
 The root contains
 the base design. Each named KiCad variant has its own PDFs and CSVs under
 `variants/<name>/`. The PCB pages
