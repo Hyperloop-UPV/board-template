@@ -46,8 +46,10 @@ On each generated board repository:
    staging-only run. Turn it on to request independent approval. Review the
    artifacts from the same run you intend to approve.
 4. Download the candidate. Verify the fabrication ZIP and manufacturing
-   assumptions, and review BOM, placement, drawings, build/test procedures,
-   warnings and exclusions for the intended build. Review the
+    assumptions, and review BOM, placement, drawings, build/test procedures,
+    warnings and exclusions for the intended build. Verify the recorded
+    supplier configuration (material, finish, copper, mask, panelization and
+    any impedance options) against the intended order. Review the
    [board requirements](requirements.md) and available verification evidence.
    Identify tests that need built hardware and record any limits on
    prototype use while they are pending. In GitHub Actions, approve the
@@ -61,6 +63,9 @@ files and process instructions with each supplier. For a failed or rejected
 publication, use a fresh dispatch and a fresh approval. If an upload failed
 after creating a draft GitHub Release, have a maintainer resolve the draft
 before retrying. Do not edit or replace a published release.
+Candidate staging is all-or-nothing: a failed export does not leave a partial
+`release-candidate/` directory. Dispatch a fresh run to retry; an existing
+candidate path is never overwritten.
 
 ## Revisions and reorders
 
