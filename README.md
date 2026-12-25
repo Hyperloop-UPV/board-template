@@ -21,6 +21,8 @@ For component authoring or shared drafts, run
 [`hw setup`](https://github.com/Hyperloop-UPV/hardware-tooling#work-on-components)
 once before syncing. A release-only board can also use
 `git submodule update --init`.
+The [native workflow guide](https://github.com/Hyperloop-UPV/hardware-tooling/blob/main/docs/native-workflows.md)
+covers fresh-clone recovery, offline handoff and review without requiring `hw`.
 
 ## First setup
 

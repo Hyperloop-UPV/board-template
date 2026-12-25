@@ -20,23 +20,26 @@ approved, including DNP, BOM-excluded, PCB-only and schematic-only parts.
 
 ## Review a stable snapshot
 
-1. The primary designer pushes work in progress to `develop`. Coordinate a
-   handoff before another designer edits the PCB. Keep the submodule at a
-    release. During development `hw library add` copies draft assets into
-    tracked board-local `design/drafts/` files. Commit and share those files;
-    no authoring-library branch or submodule overlay is needed by reviewers.
+1. Use ordinary short-lived Git branches that suit the team. `develop` and
+   `review/*` are optional collaboration conventions, not required branches.
+   Coordinate before concurrent PCB edits. Keep the submodule at a release.
+   During development `hw library add` copies draft assets into tracked
+   board-local `design/drafts/` files. Commit and share those files; no
+   authoring-library branch or submodule overlay is needed by reviewers.
 2. WIP pull requests targeting non-main branches and pushes to `review/*`
-   validate tracked `design/drafts/` assets as provisional. After publication,
+   validate tracked `design/drafts/` assets as provisional. A PR targeting
+   `main`, merge queue or main push is strict. After publication,
    run `hw library update <tag>` and review the staged pin. Promote each
    released part individually in KiCad, keeping pending snapshots intact;
    remove a local snapshot only after its schematic and PCB use the released
    library identity. Pull requests targeting `main`, merge queues and pushes
    to `main` are strict and reject every remaining draft snapshot.
-   Once the dependency is published and pinned, branch `review/<topic>` at
-   the commit to review. Open its PR into `main`. Continue on `develop`.
-3. Put requested corrections on the review branch. Merge the reviewed work
-   into `main` with a merge commit, then merge `main` back into `develop`.
-   Keep independent review snapshots in order.
+   Once the dependency is published and pinned, open the PR to `main` from the
+   branch containing the exact review snapshot. A separate frozen review branch
+   is optional.
+3. Put requested corrections on the PR branch and rerun checks. Merge through
+   the protected `main` rules. If a separate development branch is used,
+   merge `main` back according to the team's ordinary Git workflow.
 
 When a change affects acceptance, review the affected
 [requirement IDs](requirements.md) and their verification procedures in the
