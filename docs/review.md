@@ -22,13 +22,16 @@ approved, including DNP, BOM-excluded, PCB-only and schematic-only parts.
 
 1. The primary designer pushes work in progress to `develop`. Coordinate a
    handoff before another designer edits the PCB. Keep the submodule at a
-   release. During development `hw library add` records independent draft
-   commits in `design/drafts.json`. Share the corresponding library branches
-   before handing off and run `hw library sync` in the receiving checkout.
-   A commit hash alone cannot transfer unpublished work.
-2. After publication, run `hw library update <tag>` and review the staged
-   pin and removal of the draft list. Resolve any differences in KiCad.
-   Main rejects outstanding draft lists, even for unused parts.
+    release. During development `hw library add` copies draft assets into
+    tracked board-local `design/drafts/` files. Commit and share those files;
+    no authoring-library branch or submodule overlay is needed by reviewers.
+2. WIP pull requests targeting non-main branches and pushes to `review/*`
+   validate tracked `design/drafts/` assets as provisional. After publication,
+   run `hw library update <tag>` and review the staged pin. Promote each
+   released part individually in KiCad, keeping pending snapshots intact;
+   remove a local snapshot only after its schematic and PCB use the released
+   library identity. Pull requests targeting `main`, merge queues and pushes
+   to `main` are strict and reject every remaining draft snapshot.
    Once the dependency is published and pinned, branch `review/<topic>` at
    the commit to review. Open its PR into `main`. Continue on `develop`.
 3. Put requested corrections on the review branch. Merge the reviewed work
@@ -63,6 +66,8 @@ review previews; never send this artifact as an order.
 
 Design errors fail the check and still produce review files when KiCad
 can read the project. Warnings and exclusions are counted for review.
+Provisional draft parts are named in the WIP `review.json`; approval remains
+unverified until the part is published and the board passes the strict check.
 Only the unassigned upstream template may pass with its missing outline.
 On a new board draw the outline before requesting a passing review.
 No supplier is required. If a manufacturing profile was adopted, the job
