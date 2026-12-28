@@ -18,6 +18,15 @@ its trusted verifier separately from the design dependency. Review changes
 to either pin explicitly. Every referenced part must be published and
 approved, including DNP, BOM-excluded, PCB-only and schematic-only parts.
 
+The development baseline requires a schema 2 ECAD release manifest.
+Before distributing a template, run `hw library update <approved-tag>`
+and commit the attested gitlink. The old v0.2.0 pin cannot pass this gate.
+Keep board review and manufacturing on the same reviewed tooling SHA.
+Run `uv run --locked python -m ci.native_smoke ../board-template ../ecad-library`
+from that exact tooling checkout against the committed template. This local
+test exercises the caller contract; **Verified parts** separately verifies
+the release and its attestation online.
+
 ## Review a stable snapshot
 
 1. Use ordinary short-lived Git branches that suit the team. `develop` and
@@ -58,7 +67,7 @@ Open the workflow run and download `board-review-<commit>-<attempt>` within
 `requirements-bom.json`, `positions.csv`, `erc.json`, `drc.json` and
 `review.json`. The requirements BOM preserves one component per reference,
 including custom schematic requirements; it is a preview, not an order.
-PCB-only catalogue artifacts are excluded from both the requirements BOM and
+Mechanical, graphical and electrical catalogue artifacts are excluded from the requirements BOM and
 placement positions.
 The root contains
 the base design. Each named KiCad variant has its own PDFs and CSVs under
