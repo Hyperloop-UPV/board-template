@@ -25,7 +25,7 @@ jobs:
     permissions:
       actions: read
       contents: write
-    uses: Hyperloop-UPV/hardware-tooling/.github/workflows/manufacturing-release.yml@ab323fa9c58a5ef5f736f211ea78035908cd9edc
+    uses: Hyperloop-UPV/hardware-tooling/.github/workflows/manufacturing-release.yml@71288a42192f2eb1ab300edb0c6619215ff5a4f7
     with:
       assembly_revision: ${{ inputs.assembly_revision }}
       publish: ${{ inputs.publish }}
