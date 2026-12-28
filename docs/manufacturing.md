@@ -25,7 +25,7 @@ On each generated board repository:
    from the organization.
 3. Create the `manufacturing-release` GitHub Actions environment. Restrict
    it to `main`, add designated engineering reviewers, enable **Prevent
-   self-review**, and disable administrator bypass. Use a repository plan
+   self-review**. Use a repository plan
    that supports required environment reviewers.
 4. In that environment, set `MANUFACTURING_SETTINGS_TOKEN` to a
    fine-grained token scoped to this repository with **Administration:
@@ -35,7 +35,9 @@ On each generated board repository:
 
 ## Stage and release from `main`
 
-1. Adopt the actual fabricator's profile (`hw profile apply`) and commit
+1. Adopt the actual fabricator's reviewed schema 3 profile (`hw profile apply`
+   or the corresponding native settings). Record `qualification: qualified`
+   only after checking the cited service and construction evidence. Commit
    it with the board requirements. Set the KiCad `PCB_REV` project variable
    and confirm the PCB title block uses `${PCB_REV}`. Record any limits
    on prototype use in the board's design notes.
@@ -67,6 +69,21 @@ Candidate staging is all-or-nothing: a failed export does not leave a partial
 `release-candidate/` directory. Dispatch a fresh run to retry; an existing
 candidate path is never overwritten.
 
+Staging checks the exact three caller workflows against the pinned tooling,
+the effective required checks, and successful main push runs at the selected
+commit. Keep the two reusable workflow SHAs aligned. Review any caller edits
+in tooling as well. The manifest records the policy digest, workflow runs
+and source identities. Publication adds `approval.json`, binding independent
+environment approval to the staged manifest digest.
+
+`requirements-bom.json` contains one row per populated BOM reference for
+each variant, including off-board items and any record `purchase_spec`.
+DNP and non-purchasable artifacts are omitted. Positions must be unique and
+refer to populated, mounted items. Review `mounted_without_position`; staging
+requires explicit native position exclusions for manual fits. The JSON is
+`preview` locally and `staged` inside the dossier. Only the entire approved
+immutable release authorizes use. Grouping and orders belong in the portal.
+
 ## Revisions and reorders
 
 | Release | Meaning |
@@ -75,7 +92,8 @@ candidate path is never overwritten.
 | `LCU-02-A-02` | Revised assembly instructions or population; the same bare PCB |
 | `LCU-02-B-01` | New PCB revision; its assembly numbering starts at `01` |
 
-The base and all named variants share one assembly revision. Changing one
+Start at A-01. Increment the latest assembly by one or the PCB by one and
+restart at 01. The base and all named variants share one assembly revision. Changing one
 variant advances that revision for the package. An assembly-only revision
 compares the new native fabrication plots and construction to the preceding
 release, ignoring export timestamps, and reuses the originally published
